@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-md bg-body-tertiary sticky-top border-bottom border-2">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-solid fa-mountain-city" style="color: rgb(218, 71, 71 ); margin-left: 1.3rem; font-size: 2rem;">
+      </i>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings"><b>Explore</b></a>
+      </div>
+      
+      <div class="search ms-auto">
+        <form class="d-flex" role="search">
+          <input class="form-control me-2 search-inp" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn search-btn text-nowrap" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search
+          </button>
+        </form>
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Become a host</a>
+        <% if(!user){ %>
+          <a class="nav-link" aria-current="page" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+          <% }else{ %>
+            <a class="nav-link" href="/logout"><b>Log out</b></a>
+            <% } %>
+      </div>
+
+    </div>
+  </div>
+</nav>

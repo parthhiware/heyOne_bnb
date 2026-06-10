@@ -1,0 +1,12 @@
+<%- layout('/layouts/boilerplate') %>
+
+    <div class="row mt-3">
+        <div class="alert alert-danger col-8 offset-2" role="alert">
+            <%= message %>
+        </div>    
+    </div>        
+                <!-- from this that message is display -->
+    <!-- app.use((err, req, res, next) => { // important
+    let { status = 500, message = "something went wrong" } = err;
+    res.status(status).render('error.ejs', { message });
+    }); -->

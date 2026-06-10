@@ -1,0 +1,126 @@
+<%- layout('/layouts/boilerplate') %>
+
+    <script>
+        let mapToken = "<%= process.env.MAP_TOKEN %>"; // this only have access in ejs file so first we save it here as js variable and using script of map.js at bottom
+        let locCoordinate = <%- JSON.stringify(getListing.geometry.coordinates) %>
+    </script>
+
+    <div class="container">
+        <div class="listing-box offset-3">
+            <h3>
+                <%= getListing.title %>
+            </h3>
+            <div class="row">
+                <div class="col-8">
+                    <div class="card" style="width: 36rem;">
+                        <img src="<%= getListing.image.url %>" class="card-img-top" style="height: 20rem;"
+                            alt="detail image">
+                        <div class="card-body">
+                            <div class="card-text">
+                                <p>
+                                    <i>Created by <%= getListing.owner.username %></i>
+                                </p>
+
+                                <p>
+                                    <%= getListing.description %>
+                                </p>
+                                <p>&#8377;<%= getListing.price.toLocaleString('en-IN') %>
+                                </p>
+                                <p>
+                                    <%= getListing.location %>
+                                </p>
+                                <p>
+                                    <%= getListing.country %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <% if( user && user._id.equals(getListing.owner._id) ){ %>
+                        <div class="btns mb-2">
+                            <a href="/listings/<%= getListing._id %>/edit" class="btn btn-edit col-1">Edit</a>
+                            <form action="/listings/<%= getListing._id %>/delete?_method=DELETE" method="post">
+                                <button class="btn btn-dark offset-4">delete</button>
+                            </form>
+                        </div>
+                        <% } %>
+
+                </div>
+            </div>
+
+        </div>
+        <hr class="offset-3 col-8">
+        <div class="review-box offset-3">
+            <% if(user){ %>
+                <h3>Leave a review</h3>
+                <div class="rating col-8">
+                    <form action="/listings/<%= getListing._id %>/reviews" method="post" class="needs-validation"
+                        novalidate>
+                        <p>Rating</p>
+                        <fieldset class="starability-basic">
+                            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1"
+                                checked aria-label="No rating." />
+                            <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                            <label for="first-rate1" title="Terrible">1 star</label>
+                            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                            <label for="first-rate2" title="Not good">2 stars</label>
+                            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                            <label for="first-rate3" title="Average">3 stars</label>
+                            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                            <label for="first-rate4" title="Very good">4 stars</label>
+                            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                            <label for="first-rate5" title="Amazing">5 stars</label>
+                        </fieldset>
+
+                        <div class="rating-comment">
+                            <label for="comment" class="form-label">Comments</label>
+                            <textarea name="review[comment]" id="comment" class="form-control" rows="5" cols="8"
+                                required></textarea>
+                            <div class="invalid-feedback">
+                                please leave a comment
+                            </div>
+                        </div>
+                        <button class="btn btn-outline-dark mt-3 mb-2">submit</button>
+                    </form>
+                </div>
+                <hr>
+                <% } %>
+        </div>
+
+        <div class="show-reveiws offset-3 col-7">
+            <h2>All reviews</h2>
+            <div class="row">
+                <% for(review of getListing.reviews){ %>
+
+                    <div class="card col-5 mb-3">
+                        <div class="card-body mb-1">
+                            <h5 class="card-title">@<%= review.author.username %>
+                            </h5>
+
+                            <p class="starability-result" data-rating="<%= review.rating %>"></p>
+                            <p class="card-text">
+                                <%= review.comment %>
+                            </p>
+
+                        </div>
+
+                        <% if( user && user._id.equals(review.author._id)){ %>
+                            <form action="/listings/<%= getListing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                method="post">
+                                <button class="btn" style="border: solid 0.5px;">Delete</button>
+                            </form>
+                            <% } %>
+                    </div>
+
+                    <% } %>
+                        <hr>
+            </div>
+        </div>
+        <div class="map-box offset-3 col-7">
+            <h3>Where you'll be</h3>
+            <div id="map"></div>
+        </div>
+    </div>
+    
+    <script src="/js/map.js"></script>

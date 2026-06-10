@@ -1,0 +1,85 @@
+import Listing from "../models/listing.js";
+import * as maptilerClient from '@maptiler/client'; // for backend maptilerClient and frontend maptilersdk as it used in script.js
+
+export const index = async (req, res) => {
+  let allListings = await Listing.find({});
+  res.render('listings/index.ejs', { allListings });
+}
+
+export const create = (req, res) => {
+  res.render('listings/new.ejs');
+}
+
+export const store = async (req, res) => {
+  let { path: url, filename } = req.file;
+  let place = req.body.listing.location;
+  maptilerClient.config.apiKey = process.env.MAP_TOKEN;
+  let geoResponse = await maptilerClient.geocoding.forward(
+    `${place}`,
+     { limit: 1 }
+    );
+  let newListing = new Listing(req.body.listing);
+  newListing.owner = req.user._id;
+  newListing.image = { url, filename };
+  newListing.geometry = geoResponse.features[0].geometry;
+  await newListing.save();
+  req.flash('success', 'New listing created');
+  res.redirect('/listings');
+}
+
+export const show = async (req, res) => {
+  let { id } = req.params;
+  let getListing = await Listing.findById(id)
+    .populate({
+      path: 'reviews',
+      populate: {
+        path: 'author' // This drills down into each review and populates its author
+      }
+    })
+    .populate('owner');
+  if (!getListing) {
+    req.flash('error', 'The listing you are searching for does not exist');
+    res.redirect('/listings')
+  } else {
+    res.render('listings/show.ejs', { getListing });
+  }
+
+}
+
+export const edit = async (req, res) => {
+  let { id } = req.params;
+  let getListing = await Listing.findById(id);
+  
+  if (!getListing) {
+    req.flash('error', 'The listing you are searching for does not exist');
+    res.redirect('/listings')
+  } else {
+    let copyImage = getListing.image.url; // image preview will work only on internet connection
+    copyImage = copyImage.replace('/upload','/upload/h_300');
+    res.render('listings/edit.ejs', { getListing, copyImage });
+  }
+
+}
+
+export const update = async (req, res) => {
+  let { id } = req.params;
+  let listing = await Listing.findByIdAndUpdate(id,
+    { ...req.body.listing },
+    { returnDocument: 'after' }
+  );
+  
+  if (req.file) {
+    let { path: url, filename } = req.file;
+    listing.image = { url, filename };
+    await listing.save();
+  }
+  res.redirect(`/listings/${id}`);
+
+}
+
+export const destroy = async (req, res) => {
+  let { id } = req.params;
+  await Listing.findByIdAndDelete(id);
+  res.redirect('/listings');
+}
+
