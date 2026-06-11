@@ -63,11 +63,23 @@ export const edit = async (req, res) => {
 
 export const update = async (req, res) => {
   let { id } = req.params;
+
   let listing = await Listing.findByIdAndUpdate(id,
     { ...req.body.listing },
     { returnDocument: 'after' }
   );
-  
+
+  // for geocoding
+  let place = req.body.listing.location;
+  maptilerClient.config.apiKey = process.env.MAP_TOKEN;
+  let geoResponse = await maptilerClient.geocoding.forward(
+    `${place}`,
+     { limit: 1 }
+    );
+  listing.geometry = geoResponse.features[0].geometry;
+  await listing.save();
+
+  // for image file
   if (req.file) {
     let { path: url, filename } = req.file;
     listing.image = { url, filename };
