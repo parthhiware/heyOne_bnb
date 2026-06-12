@@ -77,9 +77,14 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use("/", usersRouter);
+
+app.get('/',(req,res)=>{
+  res.redirect('/listings');
+});
+
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
-app.use("/", usersRouter);
 
 app.all("*any", (req, res, next) => {
   // specifically use to handle error due to not existing page search by user
@@ -94,5 +99,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(port, () => {
-  console.log(`app listening on port http://localhost:${port}/listings`);
+  console.log(`app listening on port`);
 });
