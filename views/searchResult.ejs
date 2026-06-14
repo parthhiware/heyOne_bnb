@@ -1,0 +1,25 @@
+<%- layout('/layouts/boilerplate') %>
+
+    <h3>
+        <%= searchedListings.length %> Listing available for your search
+    </h3>
+    <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 gx-4">
+        <% for(listing of searchedListings){ %>
+            <a href="/listings/<%= listing._id %>">
+                <div class="card col">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="pic" style="height: 15rem;">
+
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <%= listing.title %>
+                                <br>
+                                ₹<%= listing.price.toLocaleString('en-IN') %>/night
+
+                        </p>
+
+                    </div>
+                </div>
+            </a>
+            <% } %>
+    </div>

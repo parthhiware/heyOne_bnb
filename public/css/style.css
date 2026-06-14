@@ -150,12 +150,13 @@ ul {
 
 .search-inp {
     border-radius: 25px;
+    padding: 0px 20px 0px 20px;
+    border: 1px solid rgb(198, 195, 195);
 }
 
 .search-inp:focus {
     border-color: rgba(128, 128, 128, 0.299);
     box-shadow: 0 0 0 0.25rem rgba(89, 84, 86, 0.139);
-    padding: 0px 50px 0px 30px;
 }
 
 /* CHECKBOX */

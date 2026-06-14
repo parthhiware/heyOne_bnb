@@ -12,7 +12,7 @@ import listingsRouter from "./routes/listings.js";
 import reviewsRouter from "./routes/reviews.js";
 import usersRouter from "./routes/users.js";
 import session from "express-session";
-import MongoStore from 'connect-mongo';
+import MongoStore from "connect-mongo";
 import flash from "connect-flash";
 import passport from "passport";
 import User from "./models/user.js";
@@ -47,7 +47,7 @@ const store = MongoStore.create({
   crypto: {
     secret: process.env.SECRET,
   },
-  touchAfter: 24 * 3600 // time period in seconds
+  touchAfter: 24 * 3600, // time period in seconds
 });
 
 const sessionOptions = {
@@ -79,8 +79,8 @@ app.use((req, res, next) => {
 
 app.use("/", usersRouter);
 
-app.get('/',(req,res)=>{
-  res.redirect('/listings');
+app.get("/", (req, res) => {
+  res.redirect("/listings");
 });
 
 app.use("/listings", listingsRouter);

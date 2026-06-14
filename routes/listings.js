@@ -1,6 +1,6 @@
 import express from 'express';
 import { isLogedin, isOwner, validateListing } from '../middleweres.js';
-import { create, destroy, edit, index, show, store, update } from '../controller/listings.js';
+import { create, destroy, edit, index, search, show, store, update } from '../controller/listings.js';
 import multer from 'multer';
 import { storage } from '../cloudConfig.js';
 
@@ -9,6 +9,8 @@ const upload = multer({ storage });
 const router = express.Router();
 
 router.get('/new', isLogedin, create);
+
+router.get('/search', search);
 
 router
     .route('/')
