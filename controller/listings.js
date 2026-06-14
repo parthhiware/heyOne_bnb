@@ -10,6 +10,30 @@ export const create = (req, res) => {
   res.render('listings/new.ejs');
 }
 
+export const search = async (req, res) => {
+  let { searchQuery } = req.query;
+
+  if (searchQuery) {
+    let searchedListings = await Listing.aggregate([
+      {
+        $search: {
+          index: "listingSearch",
+          text: {
+            query: `${searchQuery}`,
+            path: ["location"], // you can add more path in which we want to search
+            fuzzy: {
+              maxEdits: 2,
+            },
+          },
+        },
+      },
+    ]);
+    res.render("searchResult.ejs", { searchedListings });
+  } else {
+    res.redirect('/listings');
+  }
+}
+
 export const store = async (req, res) => {
   let { path: url, filename } = req.file;
   let place = req.body.listing.location;
