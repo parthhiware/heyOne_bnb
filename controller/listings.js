@@ -61,11 +61,21 @@ export const show = async (req, res) => {
       }
     })
     .populate('owner');
+  
+  const WEATHER_API_URL = 'https://api.openweathermap.org/data/2.5/weather'
+  const WEATHER_API_KEY = process.env.WEATHER_API_KEY
+  let [lon, lat] = getListing.geometry.coordinates;
+  
+  let responce = await fetch(
+        `${WEATHER_API_URL}?lat=${lat}&lon=${lon}&appid=${WEATHER_API_KEY}&units=metric`,
+  );
+  let weatherData = await responce.json();
+ 
   if (!getListing) {
     req.flash('error', 'The listing you are searching for does not exist');
     res.redirect('/listings')
   } else {
-    res.render('listings/show.ejs', { getListing });
+    res.render('listings/show.ejs', { getListing, weatherData });
   }
 
 }
